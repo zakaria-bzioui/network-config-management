@@ -1,0 +1,17 @@
+devices:
+  - name: sw-lab-01
+    host: 10.10.99.11
+    platform: cisco_ios
+    role: access
+    site: lab
+  - name: sw-lab-02
+    host: 10.10.99.12
+    platform: cisco_ios
+    role: access
+    site: lab
+  - name: sw-lab-03
+    host: 10.10.99.13
+    platform: cisco_ios
+    role: access
+    site: lab
+    enabled: false   # decommissioned or under maintenance: skipped, counted as disabled
