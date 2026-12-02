@@ -1,0 +1,34 @@
+[project]
+name = "netcfg"
+version = "0.1.0"
+description = "Network configuration management: backup, drift detection, compliance audit and templating"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zakaria Bzioui" }]
+dependencies = ["PyYAML>=6.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+ssh = ["netmiko>=4.3"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+netcfg = "netcfg.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
